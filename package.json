@@ -1,0 +1,59 @@
+{
+  "name": "delivery-platform",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plataforma de delivery de nivel empresarial para operación nacional en Perú",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@delivery/web-admin",
+    "dev:client": "turbo run dev --filter=@delivery/app-client",
+    "dev:courier": "turbo run dev --filter=@delivery/app-courier",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rimraf node_modules",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore",
+    "db:generate": "turbo run db:generate --filter=@delivery/db",
+    "db:push": "turbo run db:push --filter=@delivery/db",
+    "db:migrate": "turbo run db:migrate --filter=@delivery/db",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3",
+    "prettier": "^3.4.2",
+    "rimraf": "^6.0.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0"
+  },
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [],
+      "allowedVersions": {
+        "react-dom": "*",
+        "react": "*"
+      },
+      "allowAny": [
+        "react",
+        "react-dom"
+      ]
+    }
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@delivery/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Capa de base de datos — Supabase + PostGIS + TypeScript types",
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "clean": "rimraf dist .turbo",
+    "type-check": "tsc --noEmit",
+    "db:types": "supabase gen types typescript --project-id $SUPABASE_PROJECT_ID --schema public > src/database.types.ts",
+    "db:types:local": "supabase gen types typescript --local --schema public > src/database.types.ts",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "db:studio": "supabase studio"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "@supabase/ssr": "^0.5.2"
+  },
+  "devDependencies": {
+    "@delivery/typescript-config": "workspace:*",
+    "rimraf": "^6.0.1",
+    "supabase": "^2.1.1",
+    "typescript": "^5.7.3"
+  },
+  "peerDependencies": {
+    "next": ">=15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  }
+}

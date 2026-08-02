@@ -1,0 +1,34 @@
+{
+  "name": "@delivery/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Configuración ESLint compartida para el monorepo Delivery Platform",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./next": "./next.js",
+    "./react-native": "./react-native.js",
+    "./base": "./base.js"
+  },
+  "files": [
+    "index.js",
+    "base.js",
+    "next.js",
+    "react-native.js"
+  ],
+  "peerDependencies": {
+    "eslint": ">=9.0.0",
+    "typescript": ">=5.0.0"
+  },
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-unused-imports": "^4.1.4"
+  },
+  "devDependencies": {
+    "eslint": "^9.18.0"
+  }
+}

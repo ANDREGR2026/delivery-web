@@ -1,0 +1,60 @@
+# ─── Dependencias ────────────────────────────────────────────────────────────
+node_modules/
+.pnpm-store/
+
+# ─── Build outputs ───────────────────────────────────────────────────────────
+dist/
+build/
+.next/
+out/
+.expo/
+*.tsbuildinfo
+
+# ─── Turbo ───────────────────────────────────────────────────────────────────
+.turbo/
+
+# ─── Variables de entorno ────────────────────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging
+
+# ─── Sistema Operativo ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editores ────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ─── Testing ─────────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─── Prisma ──────────────────────────────────────────────────────────────────
+packages/db/node_modules/.prisma/
+
+# ─── Expo / React Native ─────────────────────────────────────────────────────
+.expo-shared/
+apps/app-client/android/
+apps/app-client/ios/
+apps/app-courier/android/
+apps/app-courier/ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*

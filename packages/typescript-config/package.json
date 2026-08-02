@@ -1,0 +1,20 @@
+{
+  "name": "@delivery/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Configuraciones base de TypeScript para el monorepo Delivery Platform",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./base": "./base.json",
+    "./nextjs": "./nextjs.json",
+    "./react-native": "./react-native.json"
+  },
+  "files": [
+    "base.json",
+    "nextjs.json",
+    "react-native.json"
+  ]
+}

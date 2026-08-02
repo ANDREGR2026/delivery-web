@@ -1,0 +1,122 @@
+/* apps/web-admin/src/app/globals.css */
+@import "tailwindcss";
+
+/* ─── Design Tokens — Delivery Platform ────────────────────────────────────── */
+@theme {
+  /* Colores de marca */
+  --color-brand-50:  #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea6c0a;
+  --color-brand-700: #c2540a;
+  --color-brand-800: #9a3c08;
+  --color-brand-900: #7c3007;
+
+  /* Superficie (dark UI) */
+  --color-surface-900: #0f0f13;
+  --color-surface-800: #16161d;
+  --color-surface-700: #1e1e28;
+  --color-surface-600: #27273a;
+  --color-surface-500: #32324a;
+
+  /* Estados de pedido */
+  --color-status-pending:    #f59e0b;
+  --color-status-preparing:  #8b5cf6;
+  --color-status-ready:      #10b981;
+  --color-status-on-the-way: #f97316;
+  --color-status-cancelled:  #ef4444;
+
+  /* Tipografía */
+  --font-sans: "Inter", "system-ui", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Radios */
+  --radius-card: 1rem;
+  --radius-btn:  0.625rem;
+}
+
+/* ─── Base styles ────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-surface-900);
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  /* Scrollbar personalizado (oscuro, minimalista) */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-800);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-500);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-500);
+  }
+}
+
+/* ─── Animaciones KDS ────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Entrada de nueva tarjeta de pedido */
+  @keyframes slide-in-top {
+    from {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Pulso de urgencia (pedido > 10 min) */
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  }
+
+  /* Shimmer para skeleton loading */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  .animate-slide-in {
+    animation: slide-in-top 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 1.5s ease-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-700) 25%,
+      var(--color-surface-600) 50%,
+      var(--color-surface-700) 75%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
